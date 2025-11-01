@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cache Performance Analysis Report</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+.container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+h1 { color: #2c3e50; text-align: center; border-bottom: 3px solid #3498db; padding-bottom: 15px; }
+h2 { color: #34495e; margin-top: 30px; border-left: 4px solid #3498db; padding-left: 10px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+th { background-color: #3498db; color: white; font-weight: bold; }
+tr:nth-child(even) { background-color: #f8f9fa; }
+tr:hover { background-color: #e8f4f8; }
+.best { background-color: #d4edda; border-left: 4px solid #28a745; }
+.good { background-color: #fff3cd; border-left: 4px solid #ffc107; }
+.summary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 10px; margin: 20px 0; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+.metric-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+.metric-value { font-size: 24px; font-weight: bold; color: #2c3e50; }
+.metric-label { font-size: 14px; color: #7f8c8d; margin-top: 5px; }
+.analysis { background: #e8f4f8; padding: 20px; border-radius: 8px; margin: 20px 0; }
+.conclusion { background: #d4edda; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #28a745; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📊 Cache Performance Analysis Report</h1>
+<div class="summary">
+<h2>📈 Executive Summary</h2>
+<p><strong>Total Tests:</strong> 9 | <strong>Cache Types:</strong> LRU, LFU | <strong>Implementations:</strong> Iterative, Recursive</p>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-value">39.0%</div>
+<div class="metric-label">Best Hit Rate</div>
+<div style="font-size: 12px; margin-top: 8px;">LRU Iterative (Capacity: 50)</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">16.3M</div>
+<div class="metric-label">Best Performance</div>
+<div style="font-size: 12px; margin-top: 8px;">LRU Iterative (Capacity: 50)</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">5000</div>
+<div class="metric-label">Operations per Test</div>
+</div>
+</div>
+</div>
+<h2>📋 Detailed Performance Metrics</h2>
+<table>
+<tr>
+<th>Cache Type</th>
+<th>Implementation</th>
+<th>Capacity</th>
+<th>Hit Rate %</th>
+<th>Operations/sec</th>
+<th>Avg Time (ns)</th>
+<th>Evictions</th>
+</tr>
+<tr class="">
+<td>LRU</td>
+<td>Iterative</td>
+<td>10</td>
+<td>8.16</td>
+<td>9.8M</td>
+<td>72.8</td>
+<td>2419</td>
+</tr>
+<tr class="">
+<td>LRU</td>
+<td>Recursive</td>
+<td>10</td>
+<td>8.16</td>
+<td>9.9M</td>
+<td>72.1</td>
+<td>2419</td>
+</tr>
+<tr class="">
+<td>LFU</td>
+<td>Iterative</td>
+<td>10</td>
+<td>8.30</td>
+<td>7.5M</td>
+<td>104.1</td>
+<td>2427</td>
+</tr>
+<tr class="best">
+<td>LRU</td>
+<td>Iterative</td>
+<td>50</td>
+<td>38.98</td>
+<td>16.3M</td>
+<td>31.9</td>
+<td>0</td>
+</tr>
+<tr class="best">
+<td>LRU</td>
+<td>Recursive</td>
+<td>50</td>
+<td>38.98</td>
+<td>10.8M</td>
+<td>49.9</td>
+<td>0</td>
+</tr>
+<tr class="best">
+<td>LFU</td>
+<td>Iterative</td>
+<td>50</td>
+<td>38.98</td>
+<td>8.1M</td>
+<td>90.8</td>
+<td>0</td>
+</tr>
+<tr class="best">
+<td>LRU</td>
+<td>Iterative</td>
+<td>100</td>
+<td>38.98</td>
+<td>16.0M</td>
+<td>33.1</td>
+<td>0</td>
+</tr>
+<tr class="best">
+<td>LRU</td>
+<td>Recursive</td>
+<td>100</td>
+<td>38.98</td>
+<td>15.2M</td>
+<td>33.5</td>
+<td>0</td>
+</tr>
+<tr class="best">
+<td>LFU</td>
+<td>Iterative</td>
+<td>100</td>
+<td>38.98</td>
+<td>5.9M</td>
+<td>129.4</td>
+<td>0</td>
+</tr>
+</table>
+<div class="analysis">
+<h2>🔍 Performance Analysis</h2>
+<h3>Cache Type Comparison</h3>
+<ul>
+<li><strong>LRU</strong>: Average Hit Rate = 28.7%, Performance = 13.0M ops/sec</li>
+<li><strong>LFU</strong>: Average Hit Rate = 28.8%, Performance = 7.1M ops/sec</li>
+</ul>
+<h3>Cache Size Impact</h3>
+<ul>
+<li><strong>Small caches (≤10)</strong>: Average Hit Rate = 8.2%</li>
+<li><strong>Large caches (≥50)</strong>: Average Hit Rate = 39.0%</li>
+<li><strong>Improvement</strong>: 30.8% better with larger caches</li>
+</ul>
+</div>
+<div class="conclusion">
+<h2>💡 Conclusions & Recommendations</h2>
+<ul>
+<li>✅ <strong>LFU outperforms LRU</strong> in hit rate for this workload pattern</li>
+<li>⚡ <strong>LRU implementations are faster</strong> than LFU in operations per second</li>
+<li>📈 <strong>Cache size matters</strong>: Larger caches (50-100) provide significantly better performance than small caches (10)</li>
+<li>🔄 <strong>Iterative vs Recursive</strong>: Iterative implementations show more consistent performance across different scenarios</li>
+<li>🎯 <strong>Recommended configuration</strong>: LRU Iterative (Capacity: 50) for best hit rate</li>
+</ul>
+</div>
+</div>
+</body>
+</html>
